@@ -106,7 +106,7 @@ q('.til-m').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) ret
 tilCh();
 let buf = null;
 async function load() {                                  // shifrlangan faylni foizi bilan yuklab olish
-  if (buf) return buf; const r = await fetch('data.bin?v=e5ee17e5c0f90c99a5a9396c'); if (!r.ok) throw Error('net'); const n = +r.headers.get('content-length') || 0, rd = r.body.getReader(), a = []; let g = 0;
+  if (buf) return buf; const r = await fetch('data.bin?v=f3086ad2129bda507d21ee43'); if (!r.ok) throw Error('net'); const n = +r.headers.get('content-length') || 0, rd = r.body.getReader(), a = []; let g = 0;
   for (;;) { const {done, value} = await rd.read(); if (done) break; a.push(value); g += value.length; if (n) { const v = Math.min(100, Math.round(g / n * 100)); bar.style.width = v + '%'; say('yuk', ' ' + v + '%'); } }
   const o = new Uint8Array(g); let i = 0; for (const c of a) { o.set(c, i); i += c.length; } return buf = o;
 }
